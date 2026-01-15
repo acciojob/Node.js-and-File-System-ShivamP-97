@@ -8,7 +8,27 @@ const rl = readline.createInterface({
 
 rl.question('Enter the filename: ', (filename) => {
   rl.question('Enter the word to remove: ', (word) => {
-    // TODO: Implement this function
-    rl.close();
+    fs.readFile(filename, 'utf8', (err, data) => {
+      if (err) {
+        console.error('Error reading file:', err.message);
+        rl.close();
+        return;
+      }
+
+      const regex = new RegExp(`\\b${word}\\b`, 'g');
+
+      let updatedData = data.replace(regex, '');
+
+      updatedData = updatedData.replace(/\s+/g, ' ').trim();
+
+      fs.writeFile(filename, updatedData, 'utf8', (err) => {
+        if (err) {
+          console.error('Error writing file:', err.message);
+        } else {
+          console.log(`All occurrences of "${word}" have been removed from ${filename}`);
+        }
+        rl.close();
+      });
+    });
   });
 });
