@@ -15,10 +15,11 @@ rl.question('Enter the filename: ', (filename) => {
         return;
       }
 
-      const regex = new RegExp(`\\b${word}\\b`, 'g');
-
+      // Remove all occurrences (case-insensitive) of the word
+      const regex = new RegExp(`\\b${word}\\b`, 'gi');
       let updatedData = data.replace(regex, '');
 
+      // Remove extra spaces and trim
       updatedData = updatedData.replace(/\s+/g, ' ').trim();
 
       fs.writeFile(filename, updatedData, 'utf8', (err) => {
